@@ -30,21 +30,21 @@ if (useWebHostContainer)
 }
 else
 {
-    builder.AddProject<Projects.LiveViewEngine_WebHost>("webhost")
+    builder.AddDotnetProject("webhost", "../../LiveViewEngine.WebHost/LiveViewEngine.WebHost.csproj")
         .WithEnvironment("TcpIngest__ListenAddress", "127.0.0.1")
         .WithEnvironment("TcpIngest__Port", tcpIngestPort.ToString())
         .WithHttpEndpoint(port: 5100, name: "http", isProxied: false)
         .WithExternalHttpEndpoints();
 }
 
-builder.AddProject<Projects.LiveViewEngine_Poc_DataProvider>("dataprovider")
+builder.AddDotnetProject("dataprovider", "../LiveViewEngine.Poc.DataProvider/LiveViewEngine.Poc.DataProvider.csproj")
     .WithEnvironment("WebHost__BaseUrl", "http://127.0.0.1:5100")
     .WithEnvironment("TcpIngest__Host", "127.0.0.1")
     .WithEnvironment("TcpIngest__Port", tcpIngestPort.ToString())
     .WithHttpEndpoint(port: 5101, name: "http", isProxied: false)
     .WithExternalHttpEndpoints();
 
-builder.AddProject<Projects.LiveViewEngine_Poc_Ui>("ui")
+builder.AddDotnetProject("ui", "../LiveViewEngine.Poc.Ui/LiveViewEngine.Poc.Ui.csproj")
     .WithHttpEndpoint(port: 5102, name: "http", isProxied: false)
     .WithExternalHttpEndpoints();
 
@@ -59,12 +59,12 @@ if (includeLightstreamer)
         .WithContainerRuntimeArgs("--cpus=4", "--memory=8g")
         .WithLifetime(ContainerLifetime.Session);
 
-    var lightstreamerDataProvider = builder.AddProject<Projects.Lightstreamer_DataProvider>("lightstreamer-dataprovider")
+    var lightstreamerDataProvider = builder.AddDotnetProject("lightstreamer-dataprovider", "../Lightstreamer.DataProvider/Lightstreamer.DataProvider.csproj")
         .WithHttpEndpoint(port: 5111, name: "http", isProxied: false)
         .WithExternalHttpEndpoints()
         .WaitFor(lightstreamer);
 
-    builder.AddProject<Projects.Lightstreamer_UI>("lightstreamer-ui")
+    builder.AddDotnetProject("lightstreamer-ui", "../Lightstreamer.UI/Lightstreamer.UI.csproj")
         .WithEnvironment("Lightstreamer__BaseUrl", "http://127.0.0.1:8080")
         .WithHttpEndpoint(port: 5112, name: "http", isProxied: false)
         .WithExternalHttpEndpoints()

@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/17.0.2">
+<Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
         <OutputType>Exe</OutputType>
@@ -9,11 +9,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\LiveViewEngine.Poc.DataProvider\LiveViewEngine.Poc.DataProvider.csproj" />
-        <ProjectReference Include="..\LiveViewEngine.Poc.Ui\LiveViewEngine.Poc.Ui.csproj" />
-        <ProjectReference Include="..\..\LiveViewEngine.WebHost\LiveViewEngine.WebHost.csproj" />
-        <ProjectReference Include="..\Lightstreamer.DataProvider\Lightstreamer.DataProvider.csproj" />
-        <ProjectReference Include="..\Lightstreamer.UI\Lightstreamer.UI.csproj" />
+        <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.2" />
+        <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
     </ItemGroup>
 
 </Project>
