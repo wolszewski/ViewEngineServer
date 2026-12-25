@@ -3,7 +3,7 @@
 - **Status:** Draft
 - **Date:** 2026-12-25
 - **Findings:** none. Source issue: #65
-- **PRs:** #
+- **PRs:** #73
 
 ## Problem
 
@@ -32,9 +32,9 @@ touches a hot path is measured by a benchmark that covers it, and every detected
 - **Blocking a PR on a result.** The numbers inform a decision; a regression can be accepted with a reason.
 - **Stored baselines.** The baseline is rebuilt for each comparison, so it cannot go stale or come from
   another machine.
-- **Load tests.** Making the NBomber runs repeatable is separate work.
+- **Load tests.** Making the NBomber runs repeatable is separate work (#72).
 - **Benchmarks for the outbound path.** Today's engine benchmarks publish to a `NullPublisher`, so encoding,
-  queueing and flushing are not measured. Adding those benchmarks is separate work.
+  queueing and flushing are not measured. Adding those benchmarks is separate work (#71).
 
 ## Design
 
@@ -137,4 +137,4 @@ None to the product. The PR and workflow conventions change as described above.
 - **Small regressions can add up below the thresholds.** `--base <older commit>` compares across many PRs.
 - **The rule adds time to hot-path PRs.** The required filter keeps a run to the benchmarks that matter.
 - **Outbound changes have no coverage yet**, so AR-11 (#59) and AR-13 (#44) must add benchmarks first or wait
-  for the separate work on them.
+  for #71.
