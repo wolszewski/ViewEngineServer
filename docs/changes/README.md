@@ -61,7 +61,8 @@ Wire protocol, public API, configuration options and defaults. Say whether each 
 
 ## Acceptance criteria
 - [ ] Testable statements, each covered by a unit, integration or load test
-- [ ] Benchmarks for touched hot paths: before and after
+- [ ] Benchmarks for touched hot paths: before and after, with `scripts/bench.sh compare`
+      ([workflow](../agents/workflow.md#benchmarks))
 - [ ] Docs updated (system-design, websocket-protocol, README)
 
 ## Risks and rollout

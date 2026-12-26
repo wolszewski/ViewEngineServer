@@ -1,6 +1,6 @@
 # Compare benchmarks before and after a change, on a local machine
 
-- **Status:** Draft
+- **Status:** In progress
 - **Date:** 2026-12-25
 - **Findings:** none. Source issue: #65
 - **PRs:** #73

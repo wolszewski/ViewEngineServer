@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # PostToolUse hook on Bash: after `gh pr create` succeeds, move every issue the PR closes to In Review,
-# so the board never depends on the agent remembering `scripts/board.sh review`.
+# so the board never depends on the agent remembering `scripts/board.sh review`. Also reminds about a missing
+# `Performance:` line when the PR changes code the server runs.
 input=$(cat)
 grep -q 'gh pr create' <<<"$(jq -r '.tool_input.command // empty' <<<"$input")" || exit 0
 
@@ -12,15 +13,22 @@ cd "$(dirname "$0")/../.." || exit 0
 issues=$(gh pr view "$url" --json body --jq .body 2>/dev/null \
   | grep -oiE '\b(close[sd]?|fix(e[sd])?|resolve[sd]?) +#[0-9]+' | grep -oE '[0-9]+$' | sort -un)
 
+msg=
 if [[ -z $issues ]]; then
   # Chores (docs/agents/workflow.md) have no issue by design.
   gh pr view "$url" --json title --jq .title 2>/dev/null \
-    | grep -qE '^(chore|build|ci)(\([^)]*\))?!?:' && exit 0
-
-  msg="PR $url closes no issue. Add 'Closes #<n>' to its body for each task it finishes, then run scripts/board.sh review <n>."
+    | grep -qE '^(chore|build|ci)(\([^)]*\))?!?:' ||
+    msg="PR $url closes no issue. Add 'Closes #<n>' to its body for each task it finishes, then run scripts/board.sh review <n>."
 else
   # shellcheck disable=SC2086
   done=$(scripts/board.sh review $issues 2>&1 | tr '\n' ' ')
   msg="Board updated for $url: $done"
 fi
+
+if gh pr diff "$url" --name-only 2>/dev/null \
+    | grep -qE '^src/LiveViewEngine\.(Core|Collections|TcpProtocol|WebHost)/' \
+  && ! gh pr view "$url" --json body --jq .body 2>/dev/null | grep -qiE '^[*_ ]*Performance:'; then
+  msg+="${msg:+ }PR $url changes engine or host code but its body has no 'Performance:' line. Add the scripts/bench.sh table, or 'Performance: not affected' (docs/agents/workflow.md, Benchmarks)."
+fi
+[[ -n $msg ]] || exit 0
 jq -n --arg m "$msg" '{hookSpecificOutput: {hookEventName: "PostToolUse", additionalContext: $m}}'

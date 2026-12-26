@@ -12,6 +12,12 @@ end of every session.
 Chores (dependency and tooling bumps, CI tweaks, workflow changes, typo fixes: no change to the product's
 behaviour or contracts) skip the issue and go straight to a `chore:`/`build:`/`ci:` PR; see **Chores** in the workflow doc.
 
+## Performance
+
+A change to a hot path needs a benchmark that covers it, added before the change if there is none, and a
+before/after comparison from `scripts/bench.sh`. Follow **Benchmarks** in `docs/agents/workflow.md`. Never run
+benchmarks on battery.
+
 ## Agent skills
 
 ### Issue tracker

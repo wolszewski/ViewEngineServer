@@ -25,8 +25,9 @@ Decide by the issue's triage label (see [triage-labels.md](triage-labels.md)):
 ### Direct
 
 1. `scripts/board.sh start <n>`: assigns you and sets **In Progress**. Do it before the first commit.
-2. Branch, then `/implement #<n>`: `tdd` at the seams the issue names, `code-review` before committing.
-3. Open the PR with `Closes #<n>` in the body. A hook on `gh pr create` moves those issues to **In Review**
+2. If the change touches a hot path, follow **Benchmarks** below: the benchmark comes before the change.
+3. Branch, then `/implement #<n>`: `tdd` at the seams the issue names, `code-review` before committing.
+4. Open the PR with `Closes #<n>` in the body. A hook on `gh pr create` moves those issues to **In Review**
    and reports what it moved; if it says the PR closes nothing, fix the body and run
    `scripts/board.sh review <n>`.
 
@@ -52,9 +53,35 @@ Dependency and tooling bumps, CI tweaks, workflow changes (`CLAUDE.md`, `docs/ag
 decide. They get no issue and no board entry. Branch, commit with a `chore:`, `build:` or `ci:`
 conventional-commit message, and open a PR with the same type in its title and no `Closes` line. If a
 chore turns out to need a decision or touches product behaviour, it is a task: create the issue and take a path
-above.
+above. Updates to .NET or to packages the server ships with stay chores, but are compared as in **Benchmarks**.
 
 ## Benchmarks
+
+Hot paths are ingest, indexes, delta propagation, snapshots, and outbound encoding and queueing.
+
+1. Decide whether the change touches one. If not, write `Performance: not affected` in the PR body and stop
+   here.
+2. Find a benchmark in `src/LiveViewEngine.Core.Benchmarks` that runs the changed code with a workload that
+   would show the difference. Check this in the code; a matching name is not evidence.
+3. If there is none, add it as the first commit on the branch, before the change.
+4. Commit the change, then compare it with its merge-base:
+
+   ```bash
+   scripts/bench.sh compare --filter '*.Modify10k_Unfiltered*' '*.Insert10k_SortedOnly*'
+   ```
+
+   Expect about 2 minutes per benchmark. Leave the computer idle and run nothing else meanwhile. `--base <ref>`
+   compares with another commit.
+5. Paste the output into the PR body; it starts with the `Performance:` line. A feature with no earlier version
+   records its first numbers instead.
+6. If the output reports a change, add a row per changed benchmark to
+   [performance-log.md](../performance-log.md) in the same PR. Rerun a surprising result first. Inconclusive
+   results stay in the PR.
+
+Benchmarks run only on the user's machines, never in CI. Each computer has a label (`desktop`, `xps15`), set once
+with `git config --global viewengine.benchMachine <label>`. If it is missing, ask the user which computer this
+is. On `xps15`, rerun a time that is inconclusive or close to the threshold on `desktop` before logging it.
+Compare percentages between machines, never milliseconds.
 
 Never run benchmarks or load tests on a laptop that is on battery. Check right before each run:
 
@@ -65,6 +92,8 @@ powershell.exe -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms;
 - `Online`: go ahead.
 - `Offline`: don't run them. Tell the user and carry on with work that needs no measurements.
 - Anything else, or the command fails: ask the user whether the laptop is plugged in, and wait for the answer.
+
+`scripts/bench.sh` makes this check itself. Pass it `--on-mains` only after the user has confirmed.
 
 ## Keeping the board true
 
