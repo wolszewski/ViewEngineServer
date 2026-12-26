@@ -126,15 +126,15 @@ None to the product. The PR and workflow conventions change as described above.
 
 ## Acceptance criteria
 
-- [ ] `bench.sh compare` on two identical commits reports no change in allocations or time on `desktop`
-- [ ] A deliberately added allocation and a deliberate slowdown of at least 20% are both reported as changed
-- [ ] A benchmark that exists only on the branch is measured against the baseline
-- [ ] A benchmark that does not compile against the baseline stops the run with a clear message
-- [ ] The script refuses to run without a machine label, and its output contains no host name
-- [ ] The script refuses to run on battery, and stops when the power state is unknown unless `--on-mains` is given
+- [x] `bench.sh compare` on two identical commits reports no change in allocations or time on `desktop`
+- [x] A deliberately added allocation and a deliberate slowdown of at least 20% are both reported as changed
+- [x] A benchmark that exists only on the branch is measured against the baseline
+- [x] A benchmark that does not compile against the baseline stops the run with a clear message
+- [x] The script refuses to run without a machine label, and its output contains no host name
+- [x] The script refuses to run on battery, and stops when the power state is unknown unless `--on-mains` is given
 - [ ] The same-commit measurement is repeated on `xps15` and added to `notes.md`
-- [ ] `workflow.md`, `docs/changes/README.md`, `CLAUDE.md` and the README describe the rule and the command
-- [ ] `docs/performance-log.md` exists, and the PR hook reminds about a missing `Performance:` line
+- [x] `workflow.md`, `docs/changes/README.md`, `CLAUDE.md` and the README describe the rule and the command
+- [x] `docs/performance-log.md` exists, and the PR hook reminds about a missing `Performance:` line
 
 ## Risks and rollout
 

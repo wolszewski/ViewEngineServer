@@ -68,7 +68,7 @@ report() { # <comparison-dir>
     --argjson timeLimit "$TIME_THRESHOLD" --argjson allocLimit "$ALLOC_THRESHOLD" '
     def median: sort | if length % 2 == 1 then .[(length - 1) / 2] else (.[length / 2 - 1] + .[length / 2]) / 2 end;
     def round2: . * 100 | round / 100;
-    def percent: (if . > 0 then "+" else "" end) + "\(. * 10 | round / 10)%";
+    def percent: (. * 10 | round / 10) | if . == 0 then "0%" elif . > 0 then "+\(.)%" else "\(.)%" end;
     def time: if . >= 1e9 then "\(. / 1e9 | round2) s" elif . >= 1e6 then "\(. / 1e6 | round2) ms"
       elif . >= 1e3 then "\(. / 1e3 | round2) us" else "\(round2) ns" end;
     def bytes: if . >= 1048576 then "\(. / 1048576 | round2) MB" elif . >= 1024 then "\(. / 1024 | round2) KB"
