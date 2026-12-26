@@ -74,7 +74,10 @@ These are starting values from three benchmarks on the desktop. They live in one
   refuses to run without it, and never prints the host name, because this repository is public.
 - Both sides of a comparison run on one machine, in one invocation. Results from different machines are
   compared as percentages, never as milliseconds.
-- The script warns when the computer is on battery. A timing result from `xps15` that is inconclusive or close
+- Benchmarks never run on battery. The script checks the power state first and refuses to run on battery. If it
+  cannot tell, it stops and asks for `--on-mains`; an agent passes that only after the user confirms the laptop
+  is plugged in.
+- A timing result from `xps15` that is inconclusive or close
   to the threshold is rerun on `desktop` before it is logged.
 
 ### Workflow rule: benchmark first
@@ -126,6 +129,7 @@ None to the product. The PR and workflow conventions change as described above.
 - [ ] A benchmark that exists only on the branch is measured against the baseline
 - [ ] A benchmark that does not compile against the baseline stops the run with a clear message
 - [ ] The script refuses to run without a machine label, and its output contains no host name
+- [ ] The script refuses to run on battery, and stops when the power state is unknown unless `--on-mains` is given
 - [ ] The same-commit measurement is repeated on `xps15` and added to `notes.md`
 - [ ] `workflow.md`, `docs/changes/README.md`, `CLAUDE.md` and the README describe the rule and the command
 - [ ] `docs/performance-log.md` exists, and the PR hook reminds about a missing `Performance:` line

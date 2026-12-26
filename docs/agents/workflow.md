@@ -54,6 +54,18 @@ conventional-commit message, and open a PR with the same type in its title and n
 chore turns out to need a decision or touches product behaviour, it is a task: create the issue and take a path
 above.
 
+## Benchmarks
+
+Never run benchmarks or load tests on a laptop that is on battery. Check right before each run:
+
+```bash
+powershell.exe -NoProfile -Command "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SystemInformation]::PowerStatus.PowerLineStatus"
+```
+
+- `Online`: go ahead.
+- `Offline`: don't run them. Tell the user and carry on with work that needs no measurements.
+- Anything else, or the command fails: ask the user whether the laptop is plugged in, and wait for the answer.
+
 ## Keeping the board true
 
 | Event | Board | Issue and docs |
