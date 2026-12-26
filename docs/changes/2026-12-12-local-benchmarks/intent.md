@@ -59,7 +59,7 @@ The script needs `jq`, as `scripts/board.sh` already does.
 
 | Metric | Changed when | Otherwise |
 |---|---|---|
-| Allocated | differs by more than 1% | no change |
+| Allocated | differs from a nonzero baseline by more than 1%, or goes from zero to positive (report the increase in bytes per operation instead of a percentage) | no change |
 | Time | differs by 10% or more, **and** every after run is outside the range of the before runs | under 10%: no change detected; 10% or more with overlap: inconclusive |
 
 These are starting values from three benchmarks on the desktop. They live in one place in the script.
