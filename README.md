@@ -340,6 +340,9 @@ dotnet test  LiveViewEngine.slnx
 # micro-benchmarks (interactive selector)
 dotnet run -c Release --project src/LiveViewEngine.Core.Benchmarks
 
+# compare benchmarks on this branch with main (see docs/agents/workflow.md#benchmarks)
+scripts/bench.sh compare --filter '*.Modify10k_Unfiltered*'
+
 # load tests against a WebHost on :5100, the AppHost port (see docs/load-testing.md)
 dotnet run --project src/loadtests/LiveViewEngine.WebHost.LoadTests -- --scenario=delta --ingest=tcp
 ```
@@ -367,6 +370,7 @@ CI runs the full build and test suite on every pull request.
 | [docs/websocket-protocol.md](docs/websocket-protocol.md) | WebSocket messages in JSON and compact form |
 | [docs/subscription-design.md](docs/subscription-design.md) | Subscription lifecycle, snapshot modes and rejection contract |
 | [docs/tcp-ingestion-protocol.md](docs/tcp-ingestion-protocol.md) | TCP ingest line protocol |
+| [docs/performance-log.md](docs/performance-log.md) | Measured performance changes, by pull request |
 | [docs/load-testing.md](docs/load-testing.md) | Running the NBomber load tests and NBomber Studio |
 | [Project board](https://github.com/users/wolszewski/projects/1) | Every open task as a GitHub issue, with status and blockers. `scripts/board.sh next` lists what can start now |
 | [docs/reviews/](docs/reviews/README.md) | Dated code reviews: the immutable record behind each finding's issue |
