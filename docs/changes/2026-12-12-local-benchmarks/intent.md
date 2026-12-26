@@ -3,7 +3,7 @@
 - **Status:** In progress
 - **Date:** 2026-12-25
 - **Findings:** none. Source issue: #65
-- **PRs:** #73
+- **PRs:** #73, #74
 
 ## Problem
 
