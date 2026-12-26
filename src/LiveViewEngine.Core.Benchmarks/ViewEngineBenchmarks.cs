@@ -201,7 +201,7 @@ public class ViewEngineBenchmarks
         return views;
     }
 
-    internal static ViewEngine CreateEngine(IReadOnlyList<ViewDefinition> views)
+    internal static ViewEngine CreateEngine(IReadOnlyList<ViewDefinition> views, IOutboundPublisher? publisher = null)
     {
         var schema = new CollectionSchema(CollectionId, [
             "id", "date", "category", "f01", "f02", "f03", "f04", "f05",
@@ -209,7 +209,7 @@ public class ViewEngineBenchmarks
             "f14", "f15", "f16", "f17"
         ]);
         var store = new CollectionStore(null);
-        var engine = new ViewEngine(store, new NullPublisher(), NullLogger<ViewEngine>.Instance, null);
+        var engine = new ViewEngine(store, publisher ?? new NullPublisher(), NullLogger<ViewEngine>.Instance, null);
 
         engine.IngestAsync(new CreateCollectionCommand { CollectionId = CollectionId, Schema = schema })
               .GetAwaiter().GetResult();
