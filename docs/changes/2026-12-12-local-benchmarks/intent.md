@@ -1,6 +1,6 @@
 # Compare benchmarks before and after a change, on a local machine
 
-- **Status:** In progress
+- **Status:** Done
 - **Date:** 2026-12-25
 - **Findings:** none. Source issue: #65
 - **PRs:** #73, #74
@@ -32,6 +32,8 @@ touches a hot path is measured by a benchmark that covers it, and every detected
 - **Blocking a PR on a result.** The numbers inform a decision; a regression can be accepted with a reason.
 - **Stored baselines.** The baseline is rebuilt for each comparison, so it cannot go stale or come from
   another machine.
+- **Measuring the noise on `xps15`.** The thresholds come from `desktop`. If a same-commit comparison is run on the
+  XPS at some point, its result can go into `notes.md`.
 - **Load tests.** Making the NBomber runs repeatable is separate work (#72).
 - **Benchmarks for the outbound path.** Today's engine benchmarks publish to a `NullPublisher`, so encoding,
   queueing and flushing are not measured. Adding those benchmarks is separate work (#71).
@@ -132,7 +134,6 @@ None to the product. The PR and workflow conventions change as described above.
 - [x] A benchmark that does not compile against the baseline stops the run with a clear message
 - [x] The script refuses to run without a machine label, and its output contains no host name
 - [x] The script refuses to run on battery, and stops when the power state is unknown unless `--on-mains` is given
-- [ ] The same-commit measurement is repeated on `xps15` and added to `notes.md`
 - [x] `workflow.md`, `docs/changes/README.md`, `CLAUDE.md` and the README describe the rule and the command
 - [x] `docs/performance-log.md` exists, and the PR hook reminds about a missing `Performance:` line
 
