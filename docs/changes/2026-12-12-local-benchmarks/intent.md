@@ -43,8 +43,9 @@ touches a hot path is measured by a benchmark that covers it, and every detected
 1. Resolve the baseline: the merge-base with `main`, or `--base`.
 2. Check out the baseline and `HEAD` in two temporary worktrees outside the repository. Uncommitted changes
    are not measured, so the script warns when there are any.
-3. Copy `HEAD`'s benchmark project over the baseline's, so both sides run the same benchmark code. If it does
-   not compile there, stop and say so.
+3. Use `HEAD`'s benchmark project on both sides for ordinary comparisons. For .NET upgrades, share `HEAD`'s
+   benchmark sources but use and report each side's intended SDK, target framework, and runtime. If the
+   benchmark does not compile against the baseline, stop and say so.
 4. Build both in Release, then run three alternating pairs (before, after, before, ...) with 15 iterations and
    5 warm-ups. Alternating spreads slow periods of the machine over both sides.
 5. Take each run's median, compare the median of the three runs per side, and print a Markdown table with both
