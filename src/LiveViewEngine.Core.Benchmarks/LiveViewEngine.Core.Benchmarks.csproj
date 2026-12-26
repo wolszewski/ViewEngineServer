@@ -12,5 +12,6 @@
   <ItemGroup>
     <ProjectReference Include="..\LiveViewEngine.Core\LiveViewEngine.Core.csproj" />
     <ProjectReference Include="..\LiveViewEngine.Collections\LiveViewEngine.Collections.csproj" />
+    <ProjectReference Include="..\LiveViewEngine.WebHost\LiveViewEngine.WebHost.csproj" />
   </ItemGroup>
 </Project>
