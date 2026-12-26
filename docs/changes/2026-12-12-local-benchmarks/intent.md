@@ -50,7 +50,8 @@ touches a hot path is measured by a benchmark that covers it, and every detected
    5 warm-ups. Alternating spreads slow periods of the machine over both sides.
 5. Take each run's median, compare the median of the three runs per side, and print a Markdown table with both
    commits, the settings, the machine label, CPU, OS and .NET version.
-6. Remove the worktrees. Raw results stay in the gitignored artifacts folder.
+6. Save each run's raw results in its own subdirectory under a unique comparison directory in the original
+   checkout's gitignored `BenchmarkDotNet.Artifacts/` directory. Then remove the temporary worktrees.
 
 `--filter` is required. Three benchmarks take about 6 minutes on the desktop; the full suite would take hours.
 The script needs `jq`, as `scripts/board.sh` already does.
